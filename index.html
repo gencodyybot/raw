@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>raw — purely human</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400&family=Instrument+Serif&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f1ea;
+            --ink: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: 'Space+Grotesk', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            cursor: crosshair;
+            line-height: 1.4;
+        }
+
+        /* the grain effect to make it feel less digital */
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .human-lowercase {
+            text-transform: lowercase;
+        }
+
+        .serif {
+            font-family: 'Instrument Serif', serif;
+        }
+
+        /* drifting layout classes */
+        .drift-left { transform: rotate(-1deg) translateX(-10px); }
+        .drift-right { transform: rotate(1.5deg) translateX(15px); }
+        
+        .sketch-border {
+            border: 1.5px solid var(--ink);
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            padding: 2rem;
+        }
+
+        .blob {
+            position: absolute;
+            z-index: -1;
+            filter: blur(40px);
+            opacity: 0.3;
+            border-radius: 50%;
+        }
+
+        section {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 10vw;
+            position: relative;
+        }
+
+        .nav-link {
+            position: fixed;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            z-index: 100;
+        }
+
+        /* custom cursor shadow */
+        #cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+            z-index: 10000;
+        }
+
+        .manifesto-line {
+            opacity: 0.2;
+            transition: opacity 0.5s ease;
+        }
+        .manifesto-line:hover {
+            opacity: 1;
+        }
+
+        ::selection {
+            background: var(--ink);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body class="human-lowercase">
+    <div class="grain"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- sidewise navigation -->
+    <nav>
+        <a href="#contact" class="nav-link right-4 top-1/2 -translate-y-1/2">say hello</a>
+        <a href="#about" class="nav-link left-4 top-1/2 -translate-y-1/2">the ideology</a>
+    </nav>
+
+    <!-- hero section -->
+    <section id="hero" class="items-start">
+        <div class="blob w-64 h-64 bg-orange-200 top-20 left-20"></div>
+        <h1 class="text-2xl mb-8 opacity-60">raw.</h1>
+        <div class="max-w-3xl">
+            <h2 class="serif text-7xl md:text-9xl leading-none mb-12 drift-left">
+                stay <br> purely human
+            </h2>
+            <p class="text-xl md:text-2xl max-w-lg drift-right opacity-80">
+                in a world of generated perfection, we choose the mess. we build things with thumbs and errors.
+            </p>
+        </div>
+    </section>
+
+    <!-- the "weird" layout block: horizontal sprawl -->
+    <section id="manifesto" class="bg-zinc-900 text-[#f4f1ea] py-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div class="space-y-12">
+                <div class="manifesto-line text-4xl serif">01. we don't use prompts.</div>
+                <div class="manifesto-line text-4xl serif">02. we value the typo.</div>
+                <div class="manifesto-line text-4xl serif">03. pixels should be felt.</div>
+                <div class="manifesto-line text-4xl serif">04. logic is secondary to soul.</div>
+            </div>
+            <div class="flex items-center justify-center">
+                <div class="sketch-border border-white/20 p-12 text-center rotate-3">
+                    <span class="text-lg italic opacity-70">
+                        "ai makes what is likely. <br> we make what is felt."
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- floating interaction section -->
+    <section id="about" class="overflow-hidden">
+        <div class="blob w-96 h-96 bg-blue-100 bottom-10 right-10"></div>
+        <div class="relative z-10 flex flex-col md:flex-row gap-12 items-end">
+            <div class="w-full md:w-1/2">
+                <div class="bg-white/40 backdrop-blur-sm p-8 sketch-border -rotate-2">
+                    <h3 class="text-3xl mb-4 serif">the protocol</h3>
+                    <p class="mb-6 opacity-80">
+                        raw is a prototype company. we help brands strip away the artificial layers. we replace mathematical symmetry with human instinct. if it looks too perfect, we break it.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="h-12 w-12 rounded-full border border-black flex items-center justify-center text-xs">err</div>
+                        <div class="h-12 w-12 rounded-full border border-black flex items-center justify-center text-xs">raw</div>
+                        <div class="h-12 w-12 rounded-full border border-black flex items-center justify-center text-xs">man</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/3 text-sm space-y-4 opacity-60">
+                <p>[ research ]</p>
+                <p>studying the friction of manual tools in a digital landscape. why does a pencil feel better than a stylus?</p>
+                <p>[ output ]</p>
+                <p>branding, digital spaces, and physical artifacts that refuse to be optimized.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- un-footer footer -->
+    <section id="contact" class="items-center text-center justify-center bg-[#1a1a1a] text-[#f4f1ea] min-h-[50vh]">
+        <div class="max-w-xl">
+            <h4 class="serif text-5xl mb-8">don't be a stranger.</h4>
+            <p class="mb-12 opacity-60">no automated forms here. send a real electronic letter to an actual person.</p>
+            <a href="mailto:hello@raw.human" class="text-2xl underline underline-offset-8 hover:opacity-50 transition-opacity">
+                hello@raw.human
+            </a>
+            
+            <div class="mt-32 flex justify-between text-[10px] uppercase tracking-widest opacity-30 w-full">
+                <span>made by hands</span>
+                <span>© 2024 raw</span>
+                <span>no intelligence used</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // custom cursor movement
+        const follower = document.getElementById('cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            follower.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        // subtle parallax on scroll for "weird" movement
+        window.addEventListener('scroll', () => {
+            const drifted = document.querySelectorAll('.drift-left, .drift-right');
+            const scrolled = window.pageYOffset;
+            drifted.forEach((el, i) => {
+                const speed = (i + 1) * 0.1;
+                el.style.transform = `translateY(${scrolled * speed * -0.1}px) rotate(${i % 2 === 0 ? -1 : 1.5}deg)`;
+            });
+        });
+
+        // handle error logging to console just to stay "human"
+        console.log("raw: site loaded with intentional imperfections.");
+        if (Math.random() > 0.8) {
+            console.warn("something might be slightly off. that's okay.");
+        }
+    </script>
+</body>
+</html>
